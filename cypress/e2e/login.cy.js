@@ -1,5 +1,5 @@
 import loginPage from "../../Pages/login";
-import loginCorrectly from "../support/helper";
+
 
 describe('Login Module', () => {
 
@@ -18,7 +18,7 @@ describe('Login Module', () => {
     it('Verify Login is successful with correct credentials', () => {
        
 
-        loginCorrectly();
+        loginPage.loginCorrectly();
 
         }),
     
