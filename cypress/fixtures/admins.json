@@ -2,8 +2,8 @@
     
   
       "UserName" : "john.smith",
-      "UserRole" : "ESS",
-      "EmployeeName": "John Smith",
+      "UserRole" : "Admin",
+      "EmployeeName": "AutoTest",
       "Status": "Enabled"
   
     

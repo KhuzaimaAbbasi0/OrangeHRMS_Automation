@@ -77,9 +77,16 @@ class Login {
         
     }
 
+LoginCorrectly()
+{
+    cy.fixture('credentials.json').then((creds) => {
+        loginPage.enterUserName(creds.correctCreds.username)
+        loginPage.enterPassword(creds.correctCreds.password)
+        loginPage.clickSignIn()
+
+})}
+
 }
-
-
 const loginPage = new Login()
 
 export default loginPage

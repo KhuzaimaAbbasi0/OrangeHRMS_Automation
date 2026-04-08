@@ -1,21 +1,43 @@
 import AdminPage from "../../Pages/admin";
-import loginCorrectly from "../support/helper";
 import loginPage from "../../Pages/login";
 
 describe('Admin Module', () => {
 
-beforeEach(()=>{
+
+
+beforeEach(() => {
+
+  
     cy.visit(loginPage.selector.LoginUrl);
-    loginCorrectly();
-    loginPage.loginIsSuccessful();
+      loginPage.LoginCorrectly();
+      loginPage.loginIsSuccessful();
+  AdminPage.NavigatePage();
+});
+  
+  
+  
     
-    });
        
     it('Validate Page',()=>{
-            AdminPage.NavigatePage()
-            AdminPage.ValidatePage()
+        AdminPage.ValidatePage()
 
 
         })
+
+    it('Search Records',()=>{
+
+        cy.fixture('admins.json').then((Object)=>{
+        AdminPage.InputUserName(Object.UserName)
+        AdminPage.InputUserRole(Object.UserRole)
+        AdminPage.InputEmployeeName(Object.EmployeeName)
+        AdminPage.InputStatus(Object.Status)
+        AdminPage.SubmitSearch()
+        
+
+
+        })
+
+
+    })
        
     });
