@@ -1,3 +1,4 @@
+// Tests for the Login page and the Forgot Password flow reachable from it.
 import loginPage from "../../Pages/login";
 
 
@@ -18,7 +19,7 @@ describe('Login Module', () => {
     it('Verify Login is successful with correct credentials', () => {
        
 
-        loginPage.loginCorrectly();
+        loginPage.LoginCorrectly();
 
         }),
     
@@ -49,6 +50,40 @@ describe('Login Module', () => {
 
         loginPage.ResetPasswordClick()
         loginPage.ValidatePassword()
+    }),
+
+    it('Verify that password field masks input', () => {
+
+        loginPage.verifyPasswordMasked()
+    }),
+
+    it('Verify that Forget Password shows a required error when username is empty', () => {
+
+        loginPage.ResetPasswordClick()
+        loginPage.ValidatePassword()
+        loginPage.clickResetPasswordSubmit()
+        loginPage.VerifyError()
+    }),
+
+    // Depends on the demo server's password-reset email flow, which has been
+    // observed to time out (504) independent of this test's own logic.
+    it('Verify that Forget Password shows a confirmation message with a valid username', () => {
+
+        cy.fixture('credentials.json').then((creds)=>{
+            loginPage.ResetPasswordClick()
+            loginPage.ValidatePassword()
+            loginPage.enterUserName(creds.correctCreds.username)
+            loginPage.clickResetPasswordSubmit()
+            loginPage.verifyResetConfirmation()
+        })
+    }),
+
+    it('Verify that Cancel button on Forget Password returns to the Login page', () => {
+
+        loginPage.ResetPasswordClick()
+        loginPage.ValidatePassword()
+        loginPage.clickCancelButton()
+        loginPage.validatepage()
     });
 
 });
